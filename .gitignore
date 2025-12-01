@@ -1,0 +1,16 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# ros2
+build/
+install/
+log/
+
+# python
+__pycache__/
+.mypy_cache/
+
+# others
+.DS_Store
+lerobot/

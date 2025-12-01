@@ -1,0 +1,29 @@
+[workspace]
+authors = ["FumitakaIwaki <fumitaka.iwaki@abejainc.com>"]
+channels = ["robostack-staging", "conda-forge"]
+name = "ros2-so101"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[activation]
+scripts = ["ros2_ws/install/setup.sh"]
+
+[tasks]
+build = { cmd = "colcon build --symlink-install", cwd = "ros2_ws" }
+launch-mujoco = { cmd = "pixi run ros2 launch lerobot_mujoco so101_mujoco.launch.py", cwd = "ros2_ws" }
+launch-vla = { cmd = "pixi run ros2 launch lerobot_vla smolvla.launch.py", cwd = "ros2_ws" }
+
+[dependencies]
+ros-humble-desktop = ">=0.10.0,<0.11"
+ros-humble-joint-state-publisher-gui = ">=2.4.0,<3"
+ros-humble-controller-manager = ">=2.51.0,<3"
+ros-humble-ros2-controllers = ">=2.48.0,<3"
+ros-humble-joint-state-broadcaster = ">=2.48.0,<3"
+ros-humble-cv-bridge = ">=3.2.1,<4"
+ros-humble-rqt-image-view = ">=1.2.0,<2"
+colcon-common-extensions = ">=0.3.0,<0.4"
+ffmpeg = ">=7.1.1,<8"
+
+[pypi-dependencies]
+mujoco = ">=3.3.7, <4"
+lerobot = { path = "./lerobot", editable = true, extras = ["smolvla"]}
