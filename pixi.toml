@@ -1,5 +1,5 @@
 [workspace]
-authors = ["FumitakaIwaki <fumitaka.iwaki@abejainc.com>"]
+authors = ["FumitakaIwaki <iwaki2323a@gmail.com>"]
 channels = ["robostack-staging", "conda-forge"]
 name = "ros2-so101"
 platforms = ["osx-arm64"]
